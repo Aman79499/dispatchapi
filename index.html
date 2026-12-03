@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b3d91">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dispatch Packing – Pioneer Cranes</title>
+<style>
+  :root{--blue:#0b3d91;--blue2:#1f5fd1;--bg:#f2f4f8;--card:#fff;--text:#1d2430;--muted:#6b7686;--line:#e3e7ee;
+        --green:#1e8e3e;--red:#d93025;--orange:#e37400;--purple:#7b3fbf;--teal:#00897b;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+  header{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff;display:flex;align-items:center;gap:8px;
+         padding:12px 12px;padding-top:calc(12px + env(safe-area-inset-top))}
+  header .ttl{flex:1;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon{background:none;border:0;color:#fff;font-size:24px;width:36px;height:36px;line-height:1;cursor:pointer}
+  main{padding:12px;padding-bottom:110px;max-width:720px;margin:0 auto}
+  .hidden{display:none!important}
+  .card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .login{margin-top:40px;text-align:center}
+  .login h2{margin:4px 0;color:var(--blue)}
+  label{display:block;text-align:left;font-size:13px;color:var(--muted);margin:10px 0 0}
+  input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:16px;margin-top:4px;background:#fff;color:var(--text)}
+  textarea{min-height:60px;resize:vertical}
+  .btn{border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer;background:#e8edf6;color:var(--blue)}
+  .btn.primary{background:var(--blue2);color:#fff}
+  .btn.green{background:var(--green);color:#fff}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.full{width:100%;margin-top:14px}
+  .btn:disabled{opacity:.5}
+  .row{display:flex;gap:8px;align-items:center;margin:10px 0}
+  .row input{margin:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  .muted{color:var(--muted);font-size:13px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+  .p-Pending{background:#9aa3ae}.p-Packed{background:var(--green)}.p-NA{background:var(--purple)}
+  .p-OK{background:var(--teal)}.p-Rejected{background:var(--red)}
+  .p-Packing{background:var(--orange)}.p-QCCheck{background:var(--blue2)}.p-Dispatched{background:var(--green)}
+  .disp{cursor:pointer}
+  .disp .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .disp b{font-size:16px}
+  .bar{height:7px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--green)}
+  .sec{font-weight:700;color:var(--blue);margin:16px 4px 8px;font-size:14px;text-transform:uppercase;letter-spacing:.3px}
+  .item{display:flex;gap:10px;align-items:center;background:#fff;border-radius:10px;padding:8px;margin-bottom:8px;cursor:pointer;
+        box-shadow:0 1px 2px rgba(0,0,0,.06);border-left:4px solid #c5ccd6}
+  .item.Packed{border-left-color:var(--green)}.item.NA{border-left-color:var(--purple)}.item.rej{border-left-color:var(--red)}
+  .thumb{width:58px;height:58px;border-radius:8px;object-fit:cover;background:#eef1f6;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;color:#a9b2bf}
+  .item .info{flex:1;min-width:0}
+  .item .name{font-weight:600;font-size:14px}
+  .item .sub{font-size:12px;color:var(--muted);margin-top:3px}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer}
+  .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .actions{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));
+           box-shadow:0 -2px 8px rgba(0,0,0,.1);display:flex;gap:8px;z-index:9}
+  .actions .btn{flex:1}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin-top:8px}
+  .kv span:nth-child(odd){color:var(--muted)}
+  a{color:var(--blue2)}
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px;
+         padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .sheetHead{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+  .sheetHead b{font-size:16px}
+  .x{background:#eef1f6;border:0;border-radius:50%;width:34px;height:34px;font-size:18px;flex:none;cursor:pointer}
+  .photoBox{margin-top:10px;background:#eef1f6;border-radius:10px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden}
+  .photoBox img{width:100%;display:block}
+  .chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;color:var(--text)}
+  .chk input{width:22px;height:22px;margin:0}
+  .qcBox{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
+  /* camera */
+  .cam{position:fixed;inset:0;background:#000;z-index:30;display:flex;flex-direction:column}
+  .cam video,.cam img{flex:1;width:100%;min-height:0;object-fit:contain;background:#000}
+  #camInfo{color:#fff;font-size:12px;padding:6px 10px;background:rgba(0,0,0,.6)}
+  .camBar{display:flex;align-items:center;justify-content:space-around;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom));background:#000}
+  .camBar button{background:#333;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:600}
+  .camBar .shutter{width:70px;height:70px;border-radius:50%;background:#fff;border:5px solid #9ab;padding:0}
+  .camBar .shutter:disabled{background:#666}
+  .camBar .use{background:var(--green)}
+  #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;
+         font-size:14px;z-index:50;max-width:90%;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+  #toast.show{opacity:1}#toast.bad{background:var(--red)}
+  #busy{position:fixed;inset:0;background:rgba(255,255,255,.75);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:600;color:var(--blue)}
+  .spin{width:42px;height:42px;border:4px solid #cfd8ea;border-top-color:var(--blue2);border-radius:50%;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+</style>
+</head>
+<body>
+<header>
+  <button id="backBtn" class="icon hidden" aria-label="Back">&#8249;</button>
+  <div class="ttl" id="ttl">Dispatch Packing</div>
+  <button id="logoutBtn" class="icon hidden" aria-label="Logout" title="Logout" style="font-size:13px;width:auto;padding:0 6px">Logout</button>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section id="scrLogin">
+    <div class="card login">
+      <h2>Pioneer Cranes</h2>
+      <div class="muted">Dispatch Packing App</div>
+      <label>User ID<input id="lgUser" autocapitalize="characters" autocomplete="username"></label>
+      <label>PIN<input id="lgPin" type="password" inputmode="numeric" autocomplete="current-password"></label>
+      <button id="lgBtn" class="btn primary full">Login</button>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="scrHome" class="hidden">
+    <button id="newBtn" class="btn primary full" style="margin-top:0">+ New Dispatch</button>
+    <div class="row">
+      <input id="homeSearch" placeholder="Search customer / crane no. / dispatch ID">
+      <button id="refreshBtn" class="btn" title="Refresh">&#10227;</button>
+    </div>
+    <div id="dispList"></div>
+  </section>
+
+  <!-- NEW DISPATCH -->
+  <section id="scrNew" class="hidden">
+    <div class="card" id="newForm">
+      <label>Crane Type<select id="nCraneType"></select></label>
+      <label>Customer Name *<input data-k="Customer"></label>
+      <label>PO / SO No.<input data-k="PO_SO"></label>
+      <label>Site Address<textarea data-k="SiteAddress"></textarea></label>
+      <label>Crane Sr. No. *<input data-k="CraneSrNo"></label>
+      <div class="grid2">
+        <label>Capacity (Ton)<input data-k="Capacity" inputmode="decimal"></label>
+        <label>Span (m)<input data-k="Span" inputmode="decimal"></label>
+        <label>Height of Lift (m)<input data-k="Lift" inputmode="decimal"></label>
+        <label>Dispatch Date<input data-k="DispatchDate" type="date" id="nDate"></label>
+        <label>Vehicle No.<input data-k="VehicleNo" autocapitalize="characters"></label>
+        <label>LR / Challan No.<input data-k="LR_Challan"></label>
+      </div>
+      <button id="createBtn" class="btn primary full">Create Dispatch</button>
+    </div>
+  </section>
+
+  <!-- DISPATCH DETAIL -->
+  <section id="scrDetail" class="hidden">
+    <div id="dHead" class="card"></div>
+    <div class="chips" id="chips"></div>
+    <div id="dItems"></div>
+  </section>
+</main>
+
+<div id="dActions" class="actions hidden"></div>
+
+<!-- ITEM EDIT -->
+<div id="mEdit" class="modal hidden"><div class="sheet" id="editBody"></div></div>
+
+<!-- LIVE CAMERA -->
+<div id="mCam" class="cam hidden">
+  <video id="camVideo" playsinline autoplay muted></video>
+  <img id="camPreview" class="hidden" alt="Preview">
+  <div id="camInfo">Getting location…</div>
+  <div class="camBar">
+    <button id="camClose">Cancel</button>
+    <button id="camShot" class="shutter" disabled aria-label="Take photo"></button>
+    <button id="camRetake" class="hidden">Retake</button>
+    <button id="camUse" class="use hidden">Use Photo</button>
+  </div>
+</div>
+
+<canvas id="camCanvas" class="hidden"></canvas>
+<div id="toast"></div>
+<div id="busy" class="hidden"><div class="spin"></div><div id="busyTxt">Please wait…</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
