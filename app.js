@@ -4,7 +4,7 @@
  * ===================================================================== */
 
 /* ===== CONFIG (Ctrl+F: API_URL) ===== */
-const API_URL = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwlXh0n9VvQRI402sCksZIg2B-MZZCR1IiSTLYKtGz5gByKpElpcnYnqc-_dwn5RMlE/exec';
 const UNITS = ['Nos', 'Set', 'Mtr', 'Box', 'Ltr', 'Kg'];
 const MAX_PHOTO_SIDE = 1280;     // photo is resized to this before upload (~200 KB)
 const PHOTO_QUALITY = 0.72;
